@@ -1,124 +1,112 @@
 """
-Lesson 08: Control Flow
-Topics: comparison operators, if / elif / else, logical operators (and, or, not),
-        ternary (conditional) expression
+Lesson 08: Lists
+Topics: creating lists, indexing, slicing, modifying lists, and common operations
 Author: Tran Ngoc
 """
 
-# --- 1. Comparison Operators ---
-# Comparison operators always return a bool (True or False)
-a = 10
-b = 3
+# --- 1. Creating Lists ---
+# A list stores multiple values in a single variable.
+languages = ["Python", "Java", "C++"]
+scores = [8, 9, 7, 10]
+mixed_values = ["Ngoc", 19, True]
 
-print(f"{a} == {b}: {a == b}")  # Equal to: False
-print(f"{a} != {b}: {a != b}")  # Not equal to: True
-print(f"{a} > {b}: {a > b}")  # Greater than: True
-print(f"{a} < {b}: {a < b}")  # Less than: False
-print(f"{a} >= 10: {a >= 10}")  # Greater than or equal to: True
-print(f"{b} <= 2: {b <= 2}")  # Less than or equal to: False
+print("Languages:", languages)
+print("Scores:", scores)
+print("Mixed values:", mixed_values)
 
-# Python supports chained comparisons, just like in math
-age = 18
-print(f"18 <= {age} < 65: {18 <= age < 65}")  # True
-
-# Remember: '=' assigns a value, '==' compares two values
+# An empty list can be useful when data will be added later.
+tasks = []
+print("Tasks:", tasks)
 
 
-# --- 2. if / elif / else ---
-# Python checks the branches from top to bottom
-# and runs ONLY the first branch whose condition is True
-score = 75
+# --- 2. Accessing List Items ---
+# Indexing starts at 0, not 1.
+print("First language:", languages[0])
+print("Second language:", languages[1])
+print("Last language:", languages[-1])
 
-if score >= 90:
-    grade = "A"  # Runs only if score >= 90
-elif score >= 80:
-    grade = "B"  # Runs only if score is 80-89
-elif score >= 70:
-    grade = "C"  # Runs only if score is 70-79
-else:
-    grade = "F"  # Runs if none of the conditions above is True
+# Negative indexes count from the end of the list.
+print("Second-to-last language:", languages[-2])
 
-print(f"Score: {score}, Grade: {grade}")  # Output: Score: 75, Grade: C
-
-# Do not forget the colon ':' and the 4-space indentation
-# Nested if: an if statement placed inside another if statement
-has_ticket = True
-if has_ticket:
-    if age >= 18:
-        print("Entry allowed: adult with ticket.")
-    else:
-        print("Entry allowed only with a guardian.")
-else:
-    print("Entry denied: no ticket.")
+# The length tells us how many items are in the list.
+print("Number of languages:", len(languages))
 
 
-# --- 3. Logical Operators (and, or, not) ---
-# and: True only if BOTH conditions are True
-# or: True if AT LEAST ONE condition is True
-# not: reverses the boolean value
-has_license = True
-is_weekend = False
-is_holiday = True
+# --- 3. Slicing ---
+# Syntax: list[start:stop]
+# The start index is included; the stop index is excluded.
+print("First two languages:", languages[0:2])
+print("From the second item:", languages[1:])
+print("First two scores:", scores[:2])
+print("Copy of scores:", scores[:])
 
-print(f"Can rent a car: {age >= 18 and has_license}")  # True
-print(f"Day off: {is_weekend or is_holiday}")  # True
-print(f"Not weekend: {not is_weekend}")  # True
-
-# Precedence: not -> and -> or (use parentheses to make the intent clear)
-print(f"True or False and False: {True or False and False}")  # True
-print(f"(True or False) and False: {(True or False) and False}")  # False
-
-# Short-circuit: in 'A and B', if A is False, B is never evaluated
-divisor = 0
-if divisor != 0 and 10 / divisor > 1:
-    print("Result is greater than 1.")
-else:
-    print("Safe: 10 / divisor was never evaluated.")  # No ZeroDivisionError
-
-# Truthy and falsy: 0, 0.0, "", [], None are treated as False in a condition
-shopping_list = []
-if shopping_list:
-    print("The list has items.")
-else:
-    print("The list is empty.")  # Runs, because [] is falsy
+# A step can skip items.
+numbers = [0, 1, 2, 3, 4, 5]
+print("Every second number:", numbers[::2])
+print("Reversed copy:", numbers[::-1])
 
 
-# --- 4. Ternary (Conditional) Expression ---
-# Syntax: value_if_true if condition else value_if_false
+# --- 4. Updating a List ---
+# Lists are mutable: their items can be changed after creation.
+languages[1] = "JavaScript"
+print("After updating an item:", languages)
 
-# Long version (4 lines)
-if age >= 18:
-    status = "adult"
-else:
-    status = "minor"
-
-# Short version (1 line), same result
-status = "adult" if age >= 18 else "minor"
-print(f"Status: {status}")  # Output: Status: adult
-
-# Ternary inside an f-string
-number = 7
-print(f"{number} is {'even' if number % 2 == 0 else 'odd'}")  # Output: 7 is odd
-
-# Use a ternary only for simple choices between two values
-# For more complex logic, use a normal if / elif / else
+languages.append("C#")            # Add one item to the end.
+languages.insert(1, "Java")       # Insert an item at a chosen index.
+languages.extend(["Go", "Rust"])  # Add multiple items.
+print("After adding items:", languages)
 
 
-# --- 5. Input and Conditions ---
-# Remember: input() always returns a string, so cast it before comparing numbers
-user_score = int(input("Enter your score (0-100): "))
+# --- 5. Removing Items ---
+languages.remove("C#")  # Remove the first matching value.
+last_language = languages.pop()  # Remove and return the last item.
+second_language = languages.pop(1)  # Remove and return item at index 1.
 
-if user_score < 0 or user_score > 100:
-    print("Invalid score. Please enter a number between 0 and 100.")
-elif user_score >= 50:
-    print("Result: Passed")
-else:
-    print("Result: Failed")
+print("Removed last item:", last_language)
+print("Removed item at index 1:", second_language)
+print("After removing items:", languages)
 
-# Combine the ternary with input for a quick check
-parity = "even" if user_score % 2 == 0 else "odd"
-print(f"Your score is an {parity} number.")
+# clear() removes every item but keeps the list variable.
+temporary_items = ["pen", "book"]
+temporary_items.clear()
+print("After clear():", temporary_items)
 
 
-# --- 6. Final Formatting (f-string) ---
-print(f"My name is Ngoc, I am {age} years old, and my status is: {status}.")
+# --- 6. Checking and Counting Items ---
+devices = ["laptop", "phone", "tablet", "phone"]
+
+print("Is laptop in the list?", "laptop" in devices)
+print("Is camera not in the list?", "camera" not in devices)
+print("Number of phones:", devices.count("phone"))
+print("Index of tablet:", devices.index("tablet"))
+
+
+# --- 7. Sorting and Useful Built-in Functions ---
+prices = [120, 45, 300, 80]
+
+prices.sort()  # Sorts the original list in ascending order.
+print("Ascending:", prices)
+
+prices.sort(reverse=True)
+print("Descending:", prices)
+
+print("Minimum price:", min(prices))
+print("Maximum price:", max(prices))
+print("Total price:", sum(prices))
+
+# reverse() changes the order of the original list.
+prices.reverse()
+print("After reverse():", prices)
+
+
+# --- 8. A Small Practical Example ---
+# Store weekly study hours and calculate a few basic statistics.
+study_hours = [2, 3, 1, 4, 2, 3, 5]
+
+total_hours = sum(study_hours)
+number_of_days = len(study_hours)
+average_hours = total_hours / number_of_days
+
+print("Study hours:", study_hours)
+print("Total hours:", total_hours)
+print("Average hours per day:", round(average_hours, 2))
