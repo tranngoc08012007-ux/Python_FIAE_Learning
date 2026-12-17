@@ -1,245 +1,227 @@
-# Giáo án Lesson 08: Cấu trúc điều khiển (Control Flow)
+# Ghi chú học tập — Lesson 08: Lists
 
-## 1. Thông tin chung
+## 1. Mục tiêu bài học
 
-| Mục | Nội dung |
-|-----|----------|
-| Chủ đề | `if` / `elif` / `else`, toán tử so sánh, toán tử logic, biểu thức ternary |
-| Thời lượng đề xuất | 90–120 phút (học + làm bài tập) |
-| Kiến thức nền | Lesson 06: biến, kiểu dữ liệu, ép kiểu, `input()`, `print()` |
-| Tài liệu đi kèm | `main.py` (bài học), `exercises.md` (đề bài), `solutions.py` (lời giải) |
+List (danh sách) cho phép lưu nhiều giá trị trong cùng một biến. Đây là một trong những cấu trúc dữ liệu cơ bản và được sử dụng thường xuyên trong Python.
 
-## 2. Mục tiêu bài học
+Sau bài này, cần nắm được:
+- Cách tạo list và truy cập phần tử.
+- Cách lấy một phần hoặc một nhóm phần tử bằng slicing.
+- Cách thêm, sửa và xóa dữ liệu.
+- Các phương thức và hàm thường dùng với list.
 
-Sau bài học, người học có thể:
-- Giải thích toán tử so sánh trả về giá trị `bool` như thế nào.
-- Viết chương trình rẽ nhánh bằng `if` / `elif` / `else`.
-- Kết hợp nhiều điều kiện bằng `and`, `or`, `not` và hiểu thứ tự ưu tiên của chúng.
-- Rút gọn một `if / else` đơn giản thành biểu thức ternary.
-- Xử lý dữ liệu nhập từ người dùng bằng các điều kiện (kèm ép kiểu).
+Lưu ý về thứ tự học: bài này tập trung vào thao tác với list. Việc duyệt list bằng vòng lặp và List Comprehension sẽ học sau khi đã nắm vòng lặp.
 
-## 3. Phân bổ thời gian
-
-| Phần | Nội dung | Thời gian |
-|------|----------|-----------|
-| 1 | Toán tử so sánh | 10 phút |
-| 2 | `if` / `elif` / `else` | 20 phút |
-| 3 | Toán tử logic, short-circuit, truthy/falsy | 25 phút |
-| 4 | Biểu thức ternary | 10 phút |
-| 5 | `input()` kết hợp điều kiện | 10 phút |
-| 6 | Bài tập (`exercises.md`) | 30–45 phút |
-
-## 4. Nội dung chi tiết
-
-### 4.1. Toán tử so sánh
-
-Toán tử so sánh luôn trả về `True` hoặc `False`.
-
-| Toán tử | Ý nghĩa | Ví dụ | Kết quả |
-|---------|---------|-------|---------|
-| `==` | Bằng | `10 == 3` | `False` |
-| `!=` | Khác | `10 != 3` | `True` |
-| `>` | Lớn hơn | `10 > 3` | `True` |
-| `<` | Nhỏ hơn | `10 < 3` | `False` |
-| `>=` | Lớn hơn hoặc bằng | `10 >= 10` | `True` |
-| `<=` | Nhỏ hơn hoặc bằng | `3 <= 2` | `False` |
-
-Điểm cần nhớ:
-- `=` là **gán** giá trị, `==` là **so sánh** hai giá trị.
-- Python cho phép so sánh nối tiếp, giống cách viết trong toán học:
+## 2. Tạo list
 
 ```python
-age = 18
-print(18 <= age < 65)  # True
+languages = ["Python", "Java", "C++"]
+scores = [8, 9, 10]
+empty_list = []
 ```
 
-- Chuỗi được so sánh từng ký tự và phân biệt chữ hoa, chữ thường: `"apple" == "Apple"` là `False`.
+- List được đặt trong dấu ngoặc vuông `[]`.
+- Các phần tử được ngăn cách bằng dấu phẩy.
+- Một list có thể chứa nhiều kiểu dữ liệu, nhưng trong thực tế nên giữ dữ liệu cùng mục đích và dễ hiểu.
+- List rỗng `[]` hữu ích khi cần tạo một danh sách trước rồi thêm dữ liệu sau.
 
-### 4.2. `if` / `elif` / `else`
+## 3. Indexing — Truy cập phần tử
+
+Python bắt đầu đếm index từ `0`.
+
+| Phần tử | Index thường | Index âm |
+|---|---:|---:|
+| `"Python"` | 0 | -3 |
+| `"Java"` | 1 | -2 |
+| `"C++"` | 2 | -1 |
+
+```python
+languages = ["Python", "Java", "C++"]
+
+print(languages[0])   # Python
+print(languages[-1])  # C++
+```
+
+Điểm cần nhớ:
+- `list[0]` là phần tử đầu tiên.
+- `list[-1]` là phần tử cuối cùng.
+- Truy cập index không tồn tại sẽ gây `IndexError`.
+
+## 4. Slicing — Cắt list
 
 Cú pháp:
 
 ```python
-if condition_1:
-    ...  # runs if condition_1 is True
-elif condition_2:
-    ...  # runs if condition_1 is False and condition_2 is True
-else:
-    ...  # runs if none of the conditions above is True
+list[start:stop:step]
 ```
 
-Quy tắc quan trọng:
-- Cuối dòng điều kiện **bắt buộc** có dấu `:`.
-- Khối lệnh của mỗi nhánh được xác định bằng **thụt lề** (4 dấu cách).
-- Python kiểm tra từ trên xuống dưới và **chỉ chạy nhánh đúng đầu tiên**, các nhánh còn lại bị bỏ qua.
-- `elif` và `else` là tùy chọn.
-- Có thể đặt `if` bên trong `if` (nested if), nhưng nên hạn chế lồng quá sâu vì khó đọc.
-
-Ví dụ xếp loại điểm:
+- `start`: vị trí bắt đầu, được lấy.
+- `stop`: vị trí kết thúc, không được lấy.
+- `step`: bước nhảy, mặc định là `1`.
+- Có thể bỏ trống một số thành phần.
 
 ```python
-score = 75
+numbers = [10, 20, 30, 40, 50, 60]
 
-if score >= 90:
-    grade = "A"
-elif score >= 80:
-    grade = "B"
-elif score >= 70:
-    grade = "C"
-else:
-    grade = "F"
-
-print(grade)  # C
+print(numbers[1:4])  # [20, 30, 40]
+print(numbers[:3])   # [10, 20, 30]
+print(numbers[3:])   # [40, 50, 60]
+print(numbers[::2])  # [10, 30, 50]
+print(numbers[::-1]) # [60, 50, 40, 30, 20, 10]
 ```
 
-### 4.3. Toán tử logic: `and`, `or`, `not`
+Lỗi dễ gặp: nghĩ rằng `numbers[1:4]` lấy cả index `4`. Thực tế, vị trí `stop` luôn bị loại trừ.
 
-| Toán tử | Ý nghĩa |
-|---------|---------|
-| `and` | Đúng khi **cả hai** vế đều đúng |
-| `or` | Đúng khi **ít nhất một** vế đúng |
-| `not` | Đảo ngược giá trị (`True` thành `False` và ngược lại) |
+## 5. List có thể thay đổi (Mutable)
 
-Bảng chân trị:
+List là kiểu dữ liệu mutable: ta có thể thay đổi nội dung sau khi tạo.
 
-| A | B | A and B | A or B | not A |
-|---|---|---------|--------|-------|
-| True | True | True | True | False |
-| True | False | False | True | False |
-| False | True | False | True | True |
-| False | False | False | False | True |
-
-**Thứ tự ưu tiên:** toán tử so sánh → `not` → `and` → `or`. Khi không chắc, hãy dùng dấu ngoặc để thể hiện rõ ý định:
+### 5.1. Sửa một phần tử
 
 ```python
-print(True or False and False)    # True
-print((True or False) and False)  # False
+languages = ["Python", "Java", "C++"]
+languages[1] = "JavaScript"
 ```
 
-**Short-circuit (đoản mạch):**
-- `A and B`: nếu `A` sai thì `B` **không được tính**.
-- `A or B`: nếu `A` đúng thì `B` **không được tính**.
-- Ứng dụng: tránh lỗi chia cho 0.
+### 5.2. Thêm phần tử
+
+| Phương thức | Công dụng | Ví dụ |
+|---|---|---|
+| `append(x)` | Thêm một phần tử vào cuối | `items.append("pen")` |
+| `insert(i, x)` | Thêm phần tử tại index cụ thể | `items.insert(1, "pen")` |
+| `extend(iterable)` | Thêm nhiều phần tử từ một iterable | `items.extend(["pen", "book"])` |
+
+Phân biệt `append()` và `extend()`:
 
 ```python
-divisor = 0
-if divisor != 0 and 10 / divisor > 1:
-    print("Result is greater than 1.")
-else:
-    print("Safe: 10 / divisor was never evaluated.")
+items = ["a", "b"]
+items.append(["c", "d"])
+print(items)  # ["a", "b", ["c", "d"]]
 ```
 
-**Truthy và falsy:** trong điều kiện, Python tự chuyển mọi giá trị sang `bool`.
-- Giá trị falsy (xem như `False`): `0`, `0.0`, `""`, `[]`, `None`.
-- Mọi giá trị còn lại là truthy.
+`append()` thêm đối tượng được truyền vào như một phần tử duy nhất.
 
 ```python
-shopping_list = []
-if shopping_list:
-    print("The list has items.")
-else:
-    print("The list is empty.")  # runs, because [] is falsy
+items = ["a", "b"]
+items.extend(["c", "d"])
+print(items)  # ["a", "b", "c", "d"]
 ```
 
-### 4.4. Biểu thức ternary
+`extend()` thêm từng phần tử của iterable vào list.
 
-Cú pháp: `value_if_true if condition else value_if_false`
+## 6. Xóa phần tử
+
+| Phương thức | Công dụng | Lưu ý |
+|---|---|---|
+| `remove(value)` | Xóa lần xuất hiện đầu tiên của giá trị | Báo `ValueError` nếu không tìm thấy |
+| `pop(index)` | Xóa và trả về phần tử tại index | Bỏ index thì xóa phần tử cuối |
+| `clear()` | Xóa toàn bộ phần tử | List vẫn tồn tại |
 
 ```python
-# Long version
-if age >= 18:
-    status = "adult"
-else:
-    status = "minor"
+items = ["pen", "book", "ruler"]
 
-# Short version, same result
-status = "adult" if age >= 18 else "minor"
+items.remove("book")
+last_item = items.pop()
+items.clear()
 ```
 
-Khi nào dùng:
-- Dùng cho lựa chọn **đơn giản** giữa hai giá trị, nhất là khi cần gán giá trị hoặc đặt trong f-string.
-- Nếu logic cần nhiều dòng hoặc nhiều nhánh, hãy dùng `if / elif / else` thông thường.
-- Tránh ternary lồng nhau vì rất khó đọc.
+Không nên nhầm:
+- `remove()` nhận giá trị cần xóa.
+- `pop()` nhận index cần xóa và trả về phần tử đã xóa.
 
-### 4.5. `input()` kết hợp điều kiện
-
-`input()` luôn trả về chuỗi (`str`), nên phải ép kiểu trước khi so sánh số:
+## 7. Kiểm tra và tìm kiếm
 
 ```python
-user_score = int(input("Enter your score (0-100): "))
+devices = ["laptop", "phone", "tablet", "phone"]
 
-if user_score < 0 or user_score > 100:
-    print("Invalid score. Please enter a number between 0 and 100.")
-elif user_score >= 50:
-    print("Result: Passed")
-else:
-    print("Result: Failed")
+print("phone" in devices)       # True
+print("camera" not in devices)  # True
+print(devices.count("phone"))   # 2
+print(devices.index("tablet"))  # 2
 ```
 
-## 5. Lỗi thường gặp
+- `in`: kiểm tra một giá trị có nằm trong list không.
+- `not in`: kiểm tra một giá trị không nằm trong list.
+- `count(value)`: đếm số lần xuất hiện.
+- `index(value)`: trả về index của lần xuất hiện đầu tiên; nếu không có sẽ báo `ValueError`.
 
-| Lỗi | Nguyên nhân | Cách sửa |
-|-----|-------------|----------|
-| `SyntaxError` | Quên dấu `:` sau `if`, `elif`, `else` | Thêm `:` cuối dòng |
-| `IndentationError` | Thụt lề sai hoặc thiếu | Dùng 4 dấu cách, nhất quán trong cả khối |
-| Nhầm `=` với `==` | Gán thay vì so sánh | Dùng `==` để so sánh |
-| `x == 1 or 2` luôn đúng | `2` là truthy nên vế phải luôn đúng | Viết `x == 1 or x == 2` |
-| `TypeError` khi so sánh `input()` với số | Chưa ép kiểu từ `str` sang `int` | Dùng `int(input(...))` |
-| Dùng nhiều `if` thay vì `elif` | Các `if` đều được kiểm tra, kết quả bị ghi đè | Dùng `elif` khi các nhánh loại trừ nhau |
-| Sắp xếp `elif` sai thứ tự | Nhánh rộng đứng trước nhánh hẹp | Kiểm tra điều kiện hẹp (ví dụ `>= 90`) trước |
-| `ValueError` khi người dùng nhập chữ | `int("abc")` không hợp lệ | Sẽ học cách xử lý ở bài về xử lý lỗi |
-
-Ví dụ về lỗi dùng nhiều `if`:
+## 8. Sắp xếp và đảo thứ tự
 
 ```python
-score = 95
+scores = [78, 92, 65, 88]
 
-# Wrong: every if is checked, so the last matching one wins
-if score >= 90:
-    grade = "A"
-if score >= 60:
-    grade = "D"
+scores.sort()
+print(scores)  # [65, 78, 88, 92]
 
-print(grade)  # D (unexpected)
+scores.sort(reverse=True)
+print(scores)  # [92, 88, 78, 65]
+
+scores.reverse()
+print(scores)  # Đảo thứ tự hiện tại
 ```
 
-## 6. Tóm tắt nhanh
+Điểm quan trọng:
+- `sort()` sắp xếp trực tiếp list ban đầu.
+- `sort(reverse=True)` sắp xếp giảm dần.
+- `reverse()` chỉ đảo thứ tự hiện tại, không có nghĩa là sắp xếp giảm dần.
+- Các phương thức này thay đổi list tại chỗ và trả về `None`.
 
-- Toán tử so sánh trả về `bool`: `==`, `!=`, `>`, `<`, `>=`, `<=`.
-- `if / elif / else` chạy **đúng một nhánh**, kiểm tra từ trên xuống.
-- `and`, `or`, `not` kết hợp điều kiện. Thứ tự ưu tiên: `not` → `and` → `or`.
-- Short-circuit giúp tránh lỗi và tránh tính toán không cần thiết.
-- Giá trị falsy: `0`, `0.0`, `""`, `[]`, `None`.
-- Ternary: `a if condition else b`, chỉ dùng cho lựa chọn đơn giản.
-- `input()` luôn trả về `str`, cần ép kiểu trước khi so sánh số.
+## 9. Các hàm hữu ích
 
-## 7. Bài tập
+| Hàm | Công dụng |
+|---|---|
+| `len(my_list)` | Số lượng phần tử |
+| `min(my_list)` | Giá trị nhỏ nhất |
+| `max(my_list)` | Giá trị lớn nhất |
+| `sum(my_list)` | Tổng các giá trị số |
 
-Làm 7 bài trong `exercises.md` theo thứ tự, tự giải trước khi đối chiếu với `solutions.py`:
+Ví dụ:
 
-| Bài | Nội dung | Kiến thức chính |
-|-----|----------|-----------------|
-| 1 | Dương, âm hay bằng 0 | `if / elif / else` |
-| 2 | Chẵn hoặc lẻ | Ternary |
-| 3 | Năm nhuận | `and`, `or` |
-| 4 | Xếp loại điểm | `elif`, kiểm tra dữ liệu không hợp lệ |
-| 5 | Số lớn nhất trong ba số | So sánh, `and` |
-| 6 | Kiểm tra tam giác | Nhiều điều kiện kết hợp |
-| 7 | Giá vé | Điều kiện lồng nhau, ternary, `and` |
+```python
+expenses = [120, 95, 150, 80]
 
-## 8. Câu hỏi tự kiểm tra
+print(len(expenses))  # 4
+print(min(expenses))  # 80
+print(max(expenses))  # 150
+print(sum(expenses))  # 445
+```
 
-1. Kết quả của `True or False and False` là gì?
-2. `bool("")` và `bool([0])` lần lượt trả về gì?
-3. Vì sao `if divisor != 0 and 10 / divisor > 1:` không gây lỗi khi `divisor = 0`?
-4. Viết lại bằng ternary: nếu `n` chia hết cho 2 thì `result = "even"`, ngược lại `result = "odd"`.
-5. `5 > 3 > 1` và `5 > 3 > 4` cho kết quả gì?
-6. Vì sao `if age >= 18 or 65:` luôn đúng, và cách viết đúng là gì?
+Lưu ý: `min()`, `max()` và `sum()` cần dữ liệu phù hợp. Với `sum()`, thông thường list phải chứa các giá trị số.
 
-**Đáp án:**
-1. `True` (vì `and` được tính trước `or`).
-2. `False` và `True` (chuỗi rỗng là falsy, list có phần tử là truthy dù phần tử là `0`).
-3. Vì `divisor != 0` sai nên vế phải không được tính (short-circuit).
-4. `result = "even" if n % 2 == 0 else "odd"`
-5. `True` và `False`.
-6. Vì `65` là truthy nên vế phải luôn đúng. Cách viết đúng tùy ý định, ví dụ `age >= 18 or age == 65` hoặc `age >= 18 and age <= 65`.
+## 10. Lỗi thường gặp
+
+| Lỗi | Nguyên nhân | Cách tránh |
+|---|---|---|
+| `IndexError` | Truy cập index không tồn tại | Kiểm tra độ dài bằng `len()` |
+| `ValueError` với `remove()` | Giá trị không có trong list | Kiểm tra bằng `in` trước khi xóa |
+| `ValueError` với `index()` | Giá trị không có trong list | Kiểm tra bằng `in` trước khi tìm index |
+| Nhầm `append()` và `extend()` | Một hàm thêm một đối tượng, hàm kia thêm từng phần tử | Quan sát kết quả sau mỗi thao tác |
+| Nghĩ `reverse()` là sort giảm dần | Hai phương thức có mục đích khác nhau | Dùng `sort(reverse=True)` để sắp xếp giảm dần |
+| Nghĩ slicing lấy cả `stop` | Quên rằng `stop` không được bao gồm | Nhớ quy tắc start-inclusive, stop-exclusive |
+
+## 11. Tóm tắt nhanh
+
+- List lưu nhiều giá trị trong một biến và có thể thay đổi.
+- Index bắt đầu từ `0`; index âm truy cập từ cuối.
+- Slicing dùng `list[start:stop:step]`, trong đó `stop` không được lấy.
+- `append()` thêm một phần tử; `extend()` thêm các phần tử từ iterable.
+- `remove()` xóa theo giá trị; `pop()` xóa theo index và trả về phần tử.
+- `sort()` sắp xếp; `reverse()` đảo thứ tự hiện tại.
+- `len()`, `min()`, `max()`, `sum()` là các hàm hữu ích khi làm việc với dữ liệu số.
+
+## 12. Tự kiểm tra
+
+1. Vì sao phần tử đầu tiên có index `0` chứ không phải `1`?
+2. Kết quả của `numbers[1:4]` với `numbers = [10, 20, 30, 40, 50]` là gì?
+3. Sự khác nhau giữa `append()` và `extend()` là gì?
+4. Sự khác nhau giữa `remove()` và `pop()` là gì?
+5. `reverse()` có tự sắp xếp list theo thứ tự giảm dần không?
+6. Vì sao `sort()` trả về `None` thay vì trả về list đã sắp xếp?
+
+Đáp án gợi ý:
+1. Python dùng hệ thống zero-based indexing.
+2. `[20, 30, 40]`.
+3. `append()` thêm một đối tượng; `extend()` thêm từng phần tử của iterable.
+4. `remove()` xóa theo giá trị; `pop()` xóa theo index và trả về phần tử.
+5. Không. Nó chỉ đảo thứ tự hiện tại.
+6. Vì `sort()` thay đổi list trực tiếp (in-place).
