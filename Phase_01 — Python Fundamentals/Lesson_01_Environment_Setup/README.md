@@ -25,11 +25,31 @@ By the end of this lesson, you will be able to:
 - `solutions.py` — coding solutions for exercises
 - `NOTES_VI.md` — personal notes (optional)
 
+## Check Your Python Installation
+
+Open the integrated terminal in VS Code or a terminal such as PowerShell, then run:
+
+```bash
+python --version
+```
+
+The command should display your installed Python version (Python 3.11 or newer is recommended for this learning path).
+
+If Windows does not recognize `python`, try:
+
+```bash
+py --version
+```
+
 ## How to Run
+
+Open the terminal in the directory containing `main.py`, then run:
 
 ```bash
 python main.py
 ```
+
+On Windows, you can use `py main.py` if the `python` command is unavailable.
 
 ---
 

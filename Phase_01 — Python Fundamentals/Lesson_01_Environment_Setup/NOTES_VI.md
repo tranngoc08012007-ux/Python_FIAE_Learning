@@ -78,7 +78,7 @@ print(alter)                     # → 19
 - Dùng `snake_case` — chữ thường, nối bằng dấu `_` (ví dụ: `nam_sinh`)
 - Không bắt đầu bằng số
 - Không dùng khoảng trắng
-- Có thể ghi đè: `alter = 20` → giá trị mới thay giá trị cũ
+- Có thể cập nhật giá trị dựa trên giá trị hiện tại: `alter = alter + 1`
 
 ---
 
@@ -98,9 +98,9 @@ print(alter)                     # → 19
 | 2 | **der Wert** | giá trị | 19 là Wert của alter |
 | 3 | **der Kommentar** | comment / ghi chú | `# Mein Name` |
 | 4 | **die Ausgabe** | đầu ra / kết quả | Terminal hiển thị Ausgabe |
-| 5 | **der Befehl** | lệnh | print() là ein Befehl |
+| 5 | **die Funktion** | hàm | `print()` là eine Funktion |
 | 6 | **zuweisen** | gán (giá trị) | `alter = 19` → zuweisen |
-| 7 | **überschreiben** | ghi đè | `alter = 20` überschreibt |
+| 7 | **überschreiben** | ghi đè | `alter = alter + 1` gán lại giá trị mới |
 | 8 | **ausführen** | chạy / thực thi | `python hello.py` ausführen |
 | 9 | **der Speicher** | bộ nhớ | Biến lưu im Speicher |
 | 10 | **die Umgebung** | môi trường | Python-Umgebung |
@@ -110,9 +110,9 @@ print(alter)                     # → 19
 ##  Tổng kết buổi 1
 
 - `python hello.py` — chạy file Python qua terminal
-- `print()` — in dữ liệu ra màn hình
+- `print()` — gọi hàm để in dữ liệu ra màn hình
 - `#` — comment, ghi chú cho người đọc, Python bỏ qua
-- **Biến** — tạo, gán, tái sử dụng, ghi đè giá trị
+- **Biến** — tạo, gán, tái sử dụng, cập nhật giá trị
 - **snake_case** — quy tắc đặt tên biến chuẩn Python
 
 ---
