@@ -10,7 +10,7 @@ print(2 + 3)  # print() can also display the result of an expression
 # Store personal information in variables
 name = "Trần Nguyên Ngọc"
 birth_year = 2007
-job = "Fachinformatiker Anwendungsentwicklung"
+target_job = "Fachinformatiker Anwendungsentwicklung"
 city = "Ho Chi Minh City"
 
 # Using variables instead of hardcoded values makes the code easier to update
@@ -23,11 +23,11 @@ years_left = ausbildung_year - current_year
 
 # Display the stored information
 print(name)
-print(job)
+print(target_job)
 print(city)
 print(age)
 print(years_left)
 
-# Variables can be reassigned at any time
-age = 20
+# Update the age variable by increasing its current value
+age = age + 1
 print(age)
